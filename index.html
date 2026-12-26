@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>더위시풀 | The Wishful</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">첫 방문을 환영해요 <span>·</span> 5만원 이상 구매 시 무료배송</div>
+<header class="header">
+  <a class="brand" href="#" aria-label="더위시풀 홈"><span class="brand-mark">✳</span> The Wishful <small>더위시풀</small></a>
+  <nav aria-label="주 메뉴">
+    <button data-view="new">신상품</button><button data-view="best">베스트</button><button data-view="all">전체상품</button><button id="storyBtn">브랜드 스토리</button>
+  </nav>
+  <div class="tools">
+    <button id="searchBtn" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <button id="wishBtn" aria-label="찜 목록"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.4 3 8.8C3 4.2 9 2.8 12 7c3-4.2 9-2.8 9 1.8C21 14.4 12 20 12 20Z"/></svg></button>
+    <button id="cartBtn" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Z M8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="cartCount">0</span></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-label="추천 컬렉션">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="line"></span> THE WISHFUL COLLECTION</div>
+    <h1 id="heroTitle">일상에 머무는<br><em>작은 아름다움</em></h1>
+    <p id="heroDesc">당신의 공간을 조금 더 특별하게 만드는<br>라이프스타일 셀렉션을 만나보세요.</p>
+    <button class="primary" id="heroAction">컬렉션 둘러보기 <span>↗</span></button>
+    <div class="slide-controls"><button id="prev" aria-label="이전 배너">←</button><span id="slideNumber">01 / 03</span><button id="next" aria-label="다음 배너">→</button></div>
+  </div>
+  <div class="hero-image" id="heroImage"><div class="image-caption"><span>01</span> / LIVING EDIT</div></div>
+</section>
+<section class="catalog" id="catalog">
+  <div class="section-top"><div><div class="eyebrow"><span class="line"></span> CURATED FOR YOU</div><h2 id="sectionTitle">추천 상품</h2></div><button class="text-link" id="allBtn">전체 상품 보기 <span>↗</span></button></div>
+  <div class="filters" id="filters" aria-label="상품 카테고리"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>해당하는 상품이 없습니다.</p>
+</section>
+<section class="story-strip"><div><div class="eyebrow">OUR PHILOSOPHY</div><h2>좋아하는 것들로 채우는 하루.</h2></div><button class="outline" id="storyMore">더위시풀 이야기 ↗</button></section>
+</main>
+<footer><span class="footer-brand">The Wishful</span><span>더위시풀 · 라이프스타일 셀렉트 숍</span><span>© The Wishful</span></footer>
+<dialog id="panel"><div class="dialog-head"><h2 id="panelTitle"></h2><button id="closePanel" aria-label="닫기">×</button></div><div id="panelBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
