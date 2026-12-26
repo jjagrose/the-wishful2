@@ -22,7 +22,7 @@ function render(){
  $('filters').innerHTML='';
  categories.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.className=c===category?'active':'';b.onclick=()=>{category=c;render()};$('filters').append(b)});
  let list=products.filter(p=>(category==='전체'||p.cat===category)&&(view==='all'||view==='new'&&p.fresh||view==='best'&&p.best||view==='wish'&&favorites.includes(p.id))&&(!query||(p.name+' '+p.cat).toLowerCase().includes(query.toLowerCase())));
- $('sectionTitle').textContent=query?'검색 결과':({all:'추천 상품',new:'신상품',best:'베스트 상품',wish:'찜한 상품'})[view];
+ $('sectionTitle').textContent=query?'검색 결과':({all:'겨울 추천 상품',new:'신상품',best:'베스트 상품',wish:'찜한 상품'})[view];
  $('grid').innerHTML='';
  list.forEach(p=>{
  let el=document.createElement('article');el.className='product';
@@ -49,9 +49,9 @@ function showCart(){
 }
 function story(){panel('더위시풀 이야기','<img class="panel-img" src="assets/linen.jpg" alt="햇살이 드는 거실"><p>더위시풀은 일상에 머무는 작은 아름다움을 고릅니다. 공간과 취향에 자연스럽게 어우러지는 라이프스타일 제품을 만나보세요.</p><button class="primary" id="storyShop">상품 둘러보기 ↗</button>');$('storyShop').onclick=()=>go('all')}
 const slides=[
- {title:'일상에 머무는<br><em>작은 아름다움</em>',desc:'당신의 공간을 조금 더 특별하게 만드는<br>라이프스타일 셀렉션을 만나보세요.',img:'hero',caption:'LIVING EDIT',view:'all'},
- {title:'테이블 위에 놓인<br><em>작은 여유</em>',desc:'매일 쓰는 물건에 담긴 섬세한 취향을<br>더위시풀의 신상품으로 만나보세요.',img:'cup',caption:'TABLE EDIT',view:'new'},
- {title:'편안한 공간을 위한<br><em>선택</em>',desc:'빛과 소재가 어우러지는 공간을 위한<br>인기 아이템을 모았어요.',img:'linen',caption:'SPACE EDIT',view:'best'}
+ {title:'겨울을 담은<br><em>포근한 일상</em>',desc:'차가운 계절, 따뜻한 빛과 질감으로 채우는<br>더위시풀의 겨울 셀렉션을 만나보세요.',img:'winter-cabin',caption:'WINTER LODGE',view:'all'},
+ {title:'따뜻한 빛이 머무는<br><em>겨울 저녁</em>',desc:'은은한 빛과 향으로 완성하는<br>포근한 겨울 저녁을 만나보세요.',img:'candle',caption:'COZY LIGHT',view:'new'},
+ {title:'눈 내리는 계절의<br><em>셀렉션</em>',desc:'겨울의 차분한 풍경을 닮은<br>인기 아이템을 모았어요.',img:'winter-snow',caption:'SNOW EDIT',view:'best'}
 ];
 function drawSlide(){let s=slides[slide];$('heroTitle').innerHTML=s.title;$('heroDesc').innerHTML=s.desc;$('heroImage').style.backgroundImage="url('assets/"+s.img+".jpg')";$('heroImage').querySelector('.image-caption').innerHTML='<span>0'+(slide+1)+'</span> / '+s.caption;$('slideNumber').textContent='0'+(slide+1)+' / 03'}
 $('prev').onclick=()=>{slide=(slide+2)%3;drawSlide()};$('next').onclick=()=>{slide=(slide+1)%3;drawSlide()};$('heroAction').onclick=()=>go(slides[slide].view);
