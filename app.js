@@ -22,7 +22,7 @@ function render(){
  $('filters').innerHTML='';
  categories.forEach(c=>{let b=document.createElement('button');b.textContent=c;b.className=c===category?'active':'';b.onclick=()=>{category=c;render()};$('filters').append(b)});
  let list=products.filter(p=>(category==='전체'||p.cat===category)&&(view==='all'||view==='new'&&p.fresh||view==='best'&&p.best||view==='wish'&&favorites.includes(p.id))&&(!query||(p.name+' '+p.cat).toLowerCase().includes(query.toLowerCase())));
- $('sectionTitle').textContent=query?'검색 결과':({all:'겨울 추천 상품',new:'신상품',best:'베스트 상품',wish:'찜한 상품'})[view];
+ $('sectionTitle').textContent=query?'검색 결과':({all:'봄 추천 상품',new:'신상품',best:'베스트 상품',wish:'찜한 상품'})[view];
  $('grid').innerHTML='';
  list.forEach(p=>{
  let el=document.createElement('article');el.className='product';
@@ -49,9 +49,9 @@ function showCart(){
 }
 function story(){panel('더위시풀 이야기','<img class="panel-img" src="assets/linen.jpg" alt="햇살이 드는 거실"><p>더위시풀은 일상에 머무는 작은 아름다움을 고릅니다. 공간과 취향에 자연스럽게 어우러지는 라이프스타일 제품을 만나보세요.</p><button class="primary" id="storyShop">상품 둘러보기 ↗</button>');$('storyShop').onclick=()=>go('all')}
 const slides=[
- {title:'겨울을 담은<br><em>포근한 일상</em>',desc:'차가운 계절, 따뜻한 빛과 질감으로 채우는<br>더위시풀의 겨울 셀렉션을 만나보세요.',img:'winter-cabin',caption:'WINTER LODGE',view:'all'},
- {title:'따뜻한 빛이 머무는<br><em>겨울 저녁</em>',desc:'은은한 빛과 향으로 완성하는<br>포근한 겨울 저녁을 만나보세요.',img:'candle',caption:'COZY LIGHT',view:'new'},
- {title:'눈 내리는 계절의<br><em>셀렉션</em>',desc:'겨울의 차분한 풍경을 닮은<br>인기 아이템을 모았어요.',img:'winter-snow',caption:'SNOW EDIT',view:'best'}
+ {title:'꽃잎이 내려앉는<br><em>봄의 일상</em>',desc:'햇살과 꽃잎을 닮은 산뜻한 소품으로<br>당신의 공간에 봄을 초대하세요.',img:'hero',caption:'SPRING BLOOM',view:'all'},
+ {title:'꽃으로 물드는<br><em>테이블</em>',desc:'화사한 색감과 함께하는<br>기분 좋은 봄날을 만나보세요.',img:'spring-bouquet',caption:'FLORAL EDIT',view:'new'},
+ {title:'햇살을 닮은<br><em>셀렉션</em>',desc:'봄의 밝고 경쾌한 분위기를 담은<br>인기 아이템을 모았어요.',img:'spring-flowers',caption:'SUNNY DAYS',view:'best'}
 ];
 function drawSlide(){let s=slides[slide];$('heroTitle').innerHTML=s.title;$('heroDesc').innerHTML=s.desc;$('heroImage').style.backgroundImage="url('assets/"+s.img+".jpg')";$('heroImage').querySelector('.image-caption').innerHTML='<span>0'+(slide+1)+'</span> / '+s.caption;$('slideNumber').textContent='0'+(slide+1)+' / 03'}
 $('prev').onclick=()=>{slide=(slide+2)%3;drawSlide()};$('next').onclick=()=>{slide=(slide+1)%3;drawSlide()};$('heroAction').onclick=()=>go(slides[slide].view);
@@ -60,3 +60,13 @@ $('allBtn').onclick=()=>go('all');$('storyBtn').onclick=story;$('storyMore').onc
 $('searchBtn').onclick=()=>{panel('상품 검색','<form id="searchForm"><input class="panel-input" id="searchInput" placeholder="상품명 또는 카테고리" required><p><button class="primary">검색하기</button></p></form>');$('searchInput').focus();$('searchForm').onsubmit=e=>{e.preventDefault();let q=$('searchInput').value.trim();go('all');query=q;render()}};
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))close()});
 save();render();drawSlide();
+
+let petalsOn=true;
+try{petalsOn=localStorage.getItem('wishful-petals')!=='off'}catch{}
+function updatePetals(){
+ $('petalLayer').classList.toggle('paused',!petalsOn);
+ $('petalToggle').textContent=petalsOn?'꽃잎 끄기':'꽃잎 켜기';
+ $('petalToggle').setAttribute('aria-pressed',String(petalsOn));
+}
+$('petalToggle').onclick=()=>{petalsOn=!petalsOn;try{localStorage.setItem('wishful-petals',petalsOn?'on':'off')}catch{}updatePetals()};
+updatePetals();

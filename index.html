@@ -7,9 +7,9 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="announcement">겨울 컬렉션 오픈 <span>·</span> 5만원 이상 구매 시 무료배송</div>
+<div class="announcement">봄 컬렉션 오픈 <span>·</span> 5만원 이상 구매 시 무료배송</div>
 <header class="header">
-  <a class="brand" href="#" aria-label="더위시풀 홈"><span class="brand-mark">❄︎</span> The Wishful <small>더위시풀</small></a>
+  <a class="brand" href="#" aria-label="더위시풀 홈"><span class="brand-mark">✿</span> The Wishful <small>더위시풀</small></a>
   <nav aria-label="주 메뉴">
     <button data-view="new">신상품</button><button data-view="best">베스트</button><button data-view="all">전체상품</button><button id="storyBtn">브랜드 스토리</button>
   </nav>
@@ -19,24 +19,25 @@
     <button id="cartBtn" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8Z M8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="cartCount">0</span></button>
   </div>
 </header>
+<div class="petal-layer" id="petalLayer" aria-hidden="true"><i style="--x:7%;--delay:0s;--duration:13s;--size:9px;--drift:-30px;--turn:-420deg"></i><i style="--x:44%;--delay:-1.37s;--duration:20s;--size:12px;--drift:34px;--turn:540deg"></i><i style="--x:81%;--delay:-2.74s;--duration:18s;--size:15px;--drift:-38px;--turn:-420deg"></i><i style="--x:18%;--delay:-4.11s;--duration:16s;--size:18px;--drift:42px;--turn:540deg"></i><i style="--x:55%;--delay:-5.48s;--duration:14s;--size:11px;--drift:-46px;--turn:-420deg"></i><i style="--x:92%;--delay:-6.85s;--duration:21s;--size:14px;--drift:50px;--turn:540deg"></i><i style="--x:29%;--delay:-8.22s;--duration:19s;--size:17px;--drift:-54px;--turn:-420deg"></i><i style="--x:66%;--delay:-9.59s;--duration:17s;--size:10px;--drift:58px;--turn:540deg"></i><i style="--x:3%;--delay:-10.96s;--duration:15s;--size:13px;--drift:-62px;--turn:-420deg"></i><i style="--x:40%;--delay:-12.33s;--duration:13s;--size:16px;--drift:66px;--turn:540deg"></i><i style="--x:77%;--delay:-13.7s;--duration:20s;--size:9px;--drift:-70px;--turn:-420deg"></i><i style="--x:14%;--delay:-15.07s;--duration:18s;--size:12px;--drift:74px;--turn:540deg"></i><i style="--x:51%;--delay:-16.44s;--duration:16s;--size:15px;--drift:-78px;--turn:-420deg"></i><i style="--x:88%;--delay:-17.81s;--duration:14s;--size:18px;--drift:82px;--turn:540deg"></i><i style="--x:25%;--delay:-0.18s;--duration:21s;--size:11px;--drift:-86px;--turn:-420deg"></i><i style="--x:62%;--delay:-1.55s;--duration:19s;--size:14px;--drift:90px;--turn:540deg"></i><i style="--x:99%;--delay:-2.92s;--duration:17s;--size:17px;--drift:-94px;--turn:-420deg"></i><i style="--x:36%;--delay:-4.29s;--duration:15s;--size:10px;--drift:98px;--turn:540deg"></i><i style="--x:73%;--delay:-5.66s;--duration:13s;--size:13px;--drift:-102px;--turn:-420deg"></i><i style="--x:10%;--delay:-7.03s;--duration:20s;--size:16px;--drift:106px;--turn:540deg"></i><i style="--x:47%;--delay:-8.4s;--duration:18s;--size:9px;--drift:-110px;--turn:-420deg"></i><i style="--x:84%;--delay:-9.77s;--duration:16s;--size:12px;--drift:114px;--turn:540deg"></i></div>
 <main>
 <section class="hero" aria-label="추천 컬렉션">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="line"></span> WINTER COLLECTION  /  01</div>
-    <h1 id="heroTitle">겨울을 담은<br><em>포근한 일상</em></h1>
-    <p id="heroDesc">차가운 계절, 따뜻한 빛과 질감으로 채우는<br>더위시풀의 겨울 셀렉션을 만나보세요.</p>
+    <div class="eyebrow"><span class="line"></span> SPRING COLLECTION  /  01</div>
+    <h1 id="heroTitle">꽃잎이 내려앉는<br><em>봄의 일상</em></h1>
+    <p id="heroDesc">햇살과 꽃잎을 닮은 산뜻한 소품으로<br>당신의 공간에 봄을 초대하세요.</p>
     <button class="primary" id="heroAction">컬렉션 둘러보기 <span>↗</span></button>
-    <div class="slide-controls"><button id="prev" aria-label="이전 배너">←</button><span id="slideNumber">01 / 03</span><button id="next" aria-label="다음 배너">→</button></div>
+    <div class="slide-controls"><button id="prev" aria-label="이전 배너">←</button><span id="slideNumber">01 / 03</span><button id="next" aria-label="다음 배너">→</button><button class="petal-toggle" id="petalToggle" aria-pressed="true">꽃잎 끄기</button></div>
   </div>
-  <div class="hero-image" id="heroImage"><div class="image-caption"><span>01</span> / WINTER LODGE</div></div>
+  <div class="hero-image" id="heroImage"><div class="image-caption"><span>01</span> / SPRING BLOOM</div></div>
 </section>
 <section class="catalog" id="catalog">
-  <div class="section-top"><div><div class="eyebrow"><span class="line"></span> WINTER EDIT</div><h2 id="sectionTitle">겨울 추천 상품</h2></div><button class="text-link" id="allBtn">전체 상품 보기 <span>↗</span></button></div>
+  <div class="section-top"><div><div class="eyebrow"><span class="line"></span> SPRING EDIT</div><h2 id="sectionTitle">봄 추천 상품</h2></div><button class="text-link" id="allBtn">전체 상품 보기 <span>↗</span></button></div>
   <div class="filters" id="filters" aria-label="상품 카테고리"></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>해당하는 상품이 없습니다.</p>
 </section>
-<section class="story-strip"><div><div class="eyebrow">WINTER NOTES</div><h2>겨울의 온기를 담은 공간.</h2></div><button class="outline" id="storyMore">더위시풀 이야기 ↗</button></section>
+<section class="story-strip"><div><div class="eyebrow">SPRING NOTES</div><h2>꽃향기 가득한 봄의 공간.</h2></div><button class="outline" id="storyMore">더위시풀 이야기 ↗</button></section>
 </main>
 <footer><span class="footer-brand">The Wishful</span><span>더위시풀 · 라이프스타일 셀렉트 숍</span><span>© The Wishful</span></footer>
 <dialog id="panel"><div class="dialog-head"><h2 id="panelTitle"></h2><button id="closePanel" aria-label="닫기">×</button></div><div id="panelBody"></div></dialog>
